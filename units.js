@@ -1327,6 +1327,9 @@ function rayTrace(u, T, W) {
 // A unit type can list several abilities: t.skills = [{ id, cd, first, range, min, hp, lock, pose, call, color, ... }].
 // Each is on its own cooldown; when one is ready and its conditions hold, the unit stops and casts it (for `lock`
 // seconds, in pose `pose`), shouting `call`. SKILLS[id] = { cast(u, W, T, d, s), when(u, W, T, d, s) } does the work.
+// Themed factions (aot.js, eic.js, chips.js...) add battle presets, scenarios and sounds here; game.js merges them.
+// EXTRA_SFX[name] = (tone, noise) => { ... } uses game.js's synth helpers.
+const EXTRA_PRESETS = {}, EXTRA_SCENARIOS = {}, EXTRA_SFX = {};
 const SKILLS = {};
 // Arm poses while casting, as armPose returns them; k runs 0 -> 1 over the cast.
 const CAST_POSES = {

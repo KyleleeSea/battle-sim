@@ -2,6 +2,12 @@
 // Per-map scenery: lights, sky, ground, the field's surface, props, distant hills, clouds and weather.
 // Visual only. World.build() returns an object with update(clock) for anything that moves, and dispose().
 
+// Extension points for themed maps (filled by paint_*.js files loaded after this one):
+// BLOCK_STYLES[kind](K, block, env, api) draws a terrain block of that kind with the instancing kit K;
+// DISTRICT_PROPS[look.district](K, g, look, env, rnd, tick, api) adds a district's props and moving scenery;
+// GROUND_PAINT[look.groundPaint](ctx, w, h, rnd) paints the field's texture.
+const BLOCK_STYLES = {}, DISTRICT_PROPS = {}, GROUND_PAINT = {};
+
 const World = (() => {
   const tmpM = new THREE.Matrix4(), tmpP = new THREE.Vector3(), tmpQ = new THREE.Quaternion(), tmpS = new THREE.Vector3();
   const UP = new THREE.Vector3(0, 1, 0);
@@ -362,6 +368,7 @@ const World = (() => {
           x.beginPath(); x.arc(r() * w, r() * h, 2 + r() * 9, 0, TAU); x.fill();
         }
       }
+      if (L.groundPaint && GROUND_PAINT[L.groundPaint]) GROUND_PAINT[L.groundPaint](x, w, h, r);
     });
     const margin = L.lavaGround ? 120 : 180;
     const field = new THREE.Mesh(new THREE.PlaneGeometry(FIELD_X * 2 + margin, FIELD_Z + margin), new THREE.MeshLambertMaterial({ map: tex }));
@@ -943,9 +950,10 @@ const World = (() => {
         case 'stage': stage(K, b); break;
         case 'theatre': theatre(K, b); break;
         case 'lowwall': lowWall(K, b); break;
+        default: if (BLOCK_STYLES[b[5]]) BLOCK_STYLES[b[5]](K, b, env, API);
       }
     }
-    if (L.district !== 'salta') {
+    if (L.district !== 'salta' && !DISTRICT_PROPS[L.district]) {
       for (const b of backdrop(L, rnd)) {
         if (L.district === 'liberio') brick(K, b);
         else house(K, b, L.district === 'shiganshina' && hash(b[0], b[2]) < 0.6);
@@ -953,6 +961,7 @@ const World = (() => {
     }
     if (L.district === 'liberio') libProps(K, env, rnd);
     if (L.district === 'salta') saltaProps(K, rnd);
+    if (DISTRICT_PROPS[L.district]) DISTRICT_PROPS[L.district](K, g, L, env, rnd, tick, API);
     K.flush(g);
     for (const w of L.walls || []) greatWall(g, w, tick);
     if (L.smoke || L.fires) smoke(g, L, tick);
@@ -1137,6 +1146,9 @@ const World = (() => {
       for (const m of Object.values(parts)) m.instanceMatrix.needsUpdate = true;
     });
   }
+
+  // Helpers handed to themed maps' block styles and props.
+  const API = { place, lambert, hash: (a, b) => hash(a, b), canvas, coneGeo, house: (K, b, ruined) => house(K, b, ruined), brick: (K, b) => brick(K, b), hall: (K, b) => hall(K, b), rubble: (K, b) => rubble(K, b) };
 
   return { build };
 })();

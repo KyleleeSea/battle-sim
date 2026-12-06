@@ -76,6 +76,7 @@ const SFX = (() => {
     sizzle: () => noise(0.5, 'highpass', 3500, 0.2),
     pikon: () => { tone(1320, 1320, 0.08, 'square', 0.05); setTimeout(() => tone(990, 990, 0.08, 'square', 0.05), 120); },
   };
+  for (const [k, f] of Object.entries(EXTRA_SFX)) bank[k] = () => f(tone, noise);
   return {
     unlock() { init(); if (ac && ac.state === 'suspended') ac.resume(); },
     play(name) {
@@ -295,6 +296,9 @@ const SCENARIOS = {
   ninjas:   { name: 'Ninjas vs Knights', sides: ['clan', 'knights'] },
   sumo:     { name: 'Sumo vs Storm', sides: ['stable', 'storm'] },
 };
+
+Object.assign(PRESETS, EXTRA_PRESETS);
+Object.assign(SCENARIOS, EXTRA_SCENARIOS);
 
 function presetArmy(key, team) {
   const L = [];
