@@ -1356,6 +1356,7 @@ function runSkills(u, W, T, d) {
   if (u.skFor !== u.t || !u.skT) { u.skT = list.map(s => s.first != null ? s.first : s.cd * (0.25 + R() * 0.5)); u.skFor = u.t; }
   for (let i = 0; i < list.length; i++) if (u.skT[i] > 0) u.skT[i] -= DT;
   if (u.casting > 0) return true;
+  if (u.silenced > 0) { u.silenced -= DT; return false; }   // under someone's monopoly: no abilities for a while
   if (u.act === 'attack' || u.recover < 0.6) return false;
   for (let i = 0; i < list.length; i++) {
     const s = list[i], def = SKILLS[s.id];

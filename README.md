@@ -6,7 +6,7 @@ A wobbly 3D ragdoll battle sandbox in the browser. Place two armies, press **Fig
 
 ## Units
 
-109 of them, many with several abilities each. The serious ones: Peasant, Squire, Hoplite, Berserker, Knight, Ninja, Archer, Musketeer, Stone Thrower, Bomber,
+152 of them, many with several abilities each. The serious ones: Peasant, Squire, Hoplite, Berserker, Knight, Ninja, Archer, Musketeer, Stone Thrower, Bomber,
 Wizard, Storm Caller, Healer, Sumo and Giant. The less serious ones:
 
 | Unit | Trick |
@@ -87,6 +87,19 @@ as their mass drops, so the smallest ones scurry at more than twice a person's p
 | Titan, Abnormal, Smiling Titan, Wall Titan, Bone Titan, Past Titan | Grabbing and throwing, leaping deviants, swallowing, marching Colossals whose footsteps knock everyone down, and the Nine's past holders called back through the Paths. Dead Titans steam away to nothing. |
 
 The battle menu recreates five battles on their own maps: **Trost**, **Retaking Wall Maria**, **the Liberio raid**, **Marley's raid on Paradis** and **the Rumbling at Fort Salta**.
+
+### East India Company vs Walmart
+
+| Side | Units |
+|---|---|
+| The Honourable East India Company | Company Clerk (audits: taxed and slowed), Redcoat (volleys with their squad), Company Sepoy (musket and bayonet), Tea Merchant (hurls tea chests; tea time heals), Spice Trader (pepper bombs: everyone sneezes), Warren Hastings (decrees that harden the line; impeached when he falls), Company Director (Royal Charter: nobody else gets abilities; dividends; issues shares to shareholders), Robert Clive (on horseback; bribes the best enemy nearby to his side for good), War Elephant (tramples and flings), East Indiaman (a sailing ship: broadsides and boarding parties). |
+| Walmart | Greeter ("Welcome to Walmart!": enemies stop to say hello), Cashier (a scanner that never misses; metre-long receipts), Black Friday Shopper (fast, cheap, endless), Cart Pusher (a train of carts), Asset Protection (tasers), Store Manager (security to aisle five), Self-Checkout ("Unexpected item in bagging area" freezes everyone nearby), Delivery Drone, Forklift, Rollback Smiley (puts allies back to their health five seconds ago), Great Value Knockoff (a store-brand copy of the best enemy), Sam Walton (in his pickup: Black Friday crowds and price cuts), Walmart Truck. |
+
+Four battles on three new maps (the **Walmart Supercenter**'s aisles, the **parking lot** and **Fort William, Calcutta**): Black Friday, the Battle of the Parking Lot, the Siege of Fort William and the Merger.
+
+### Nvidia vs China: the AI chip race
+
+Jensen Huang on stage (free GPUs, the leather jacket, an AI factory mid-battle), Blackwell superchips, DGX racks spinning up AI agents, CUDA developers, GeForce gamers, Omniverse digital twins, Isaac robots and liquid-cooling engineers, against the DeepSeek whale (the DeepSeek moment knocks a chunk off every expensive enemy at once), Ascend chips, 5G towers, drones and a drone light show, robot dogs and kung-fu robots, BYD cars, robot vacuums that eat projectiles, TikTok trends and Labubus. Three new maps (**AI Data Center**, **Shenzhen Electronics Market**, **Keynote Hall**) and four battles.
 
 ### Ultraman's brothers
 
