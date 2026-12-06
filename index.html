@@ -97,6 +97,16 @@
   .sq { width: 36px; height: 36px; padding: 0; font-size: 20px; line-height: 1; }
 
   .dock-row { display: flex; align-items: flex-end; gap: 12px; min-width: 0; }
+  /* Franchise tabs above the tray: scroll sideways when they don't fit. */
+  .cats { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 4px; scrollbar-width: none; }
+  .cats::-webkit-scrollbar { display: none; }
+  .cat { flex: 0 0 auto; padding: 4px 11px; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap;
+    background: var(--paper); border: 2px solid var(--ink); box-shadow: 0 2px 0 var(--ink); cursor: pointer; }
+  .cat[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .cat-n { font-weight: 600; opacity: 0.6; margin-left: 4px; font-variant-numeric: tabular-nums; }
+  /* The eraser stays pinned at the start of the tray, whatever's selected. */
+  .eraser-pin { margin-bottom: 8px; background: #fde2dc; }
+  .eraser-pin .card-cost::before { display: none; }
   .tray { flex: 1; min-width: 0; display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 8px; scrollbar-width: thin; }
   .locked .tray { opacity: 0.55; pointer-events: none; }
   .card {
@@ -158,6 +168,7 @@
     #fightLabel { font-size: 27px; }
     .hint-how { display: none; }
     .card { width: 72px; }
+    .cat { font-size: 12px; padding: 3px 9px; }
     .portrait { width: 60px; height: 48px; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -220,7 +231,9 @@
         <button id="zoomIn" class="btn sq" type="button" aria-label="Zoom in">+</button>
       </div>
     </div>
+    <div id="cats" class="cats" role="toolbar" aria-label="Unit categories"></div>
     <div class="dock-row">
+      <button id="eraserBtn" class="card eraser-pin" data-key="erase" type="button" title="Eraser (E): click or drag over units to remove them"><canvas class="portrait" aria-hidden="true"></canvas><span class="card-name">Eraser</span><span class="card-cost">E</span></button>
       <div id="tray" class="tray" role="toolbar" aria-label="Units"></div>
       <button id="fightBtn" class="fight" type="button"><span id="fightLabel">Fight!</span><span id="fightSub">or press Space</span></button>
     </div>
@@ -263,6 +276,16 @@
 <script src="marvel.js?v=34"></script>
 <script src="odyssey.js?v=34"></script>
 <script src="lotr.js?v=34"></script>
+<script src="starwars.js?v=34"></script>
+<script src="dc.js?v=34"></script>
+<script src="opm.js?v=34"></script>
+<script src="map_onepiece.js?v=34"></script>
+<script src="map_marvel.js?v=34"></script>
+<script src="map_odyssey.js?v=34"></script>
+<script src="map_lotr.js?v=34"></script>
+<script src="map_starwars.js?v=34"></script>
+<script src="map_dc.js?v=34"></script>
+<script src="map_opm.js?v=34"></script>
 <script src="painter3d.js?v=34"></script>
 <script src="paint_aot.js?v=34"></script>
 <script src="paint_ultras.js?v=34"></script>
@@ -273,6 +296,16 @@
 <script src="paint_marvel.js?v=34"></script>
 <script src="paint_odyssey.js?v=34"></script>
 <script src="paint_lotr.js?v=34"></script>
+<script src="paint_starwars.js?v=34"></script>
+<script src="paint_dc.js?v=34"></script>
+<script src="paint_opm.js?v=34"></script>
+<script src="paint_map_onepiece.js?v=34"></script>
+<script src="paint_map_marvel.js?v=34"></script>
+<script src="paint_map_odyssey.js?v=34"></script>
+<script src="paint_map_lotr.js?v=34"></script>
+<script src="paint_map_starwars.js?v=34"></script>
+<script src="paint_map_dc.js?v=34"></script>
+<script src="paint_map_opm.js?v=34"></script>
 <script src="scene3d.js?v=34"></script>
 <script src="game.js?v=34"></script>
 <script src="net.js?v=34"></script>

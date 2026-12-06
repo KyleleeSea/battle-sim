@@ -471,23 +471,84 @@ function selectTool(key) {
   $('hintUnit').textContent = t ? `${t.name}: ${t.cost} gold, ${t.hp} HP. ${t.blurb}` : 'Eraser: click or drag over units to send them home.';
 }
 
+// ---------- unit categories ----------
+// Each unit belongs to one or more categories; the tabs above the tray filter by them.
+const CAT_LISTS = {
+  'Classic': 'peasant squire hoplite berserker knight ninja archer musketeer thrower bomber wizard storm healer sumo giant',
+  'Whimsical': 'chicken squirrel grandma fishmonger scarecrow monkey jester pirate cupid bard disco witch robot treant fish databrick miner dragon tung armadillo duck gpu squirrelking',
+  'Famous people': 'lebron djkhaled kendrick drake paak nicki augustine luther bonhoeffer mlk pastorhans elon zuck jensen spy altman swe oncall nathan holmes',
+  'Anime & games': 'hogrider megaknight bigbird minion gru joseph jotaro dio naruto',
+  'Ultraman': 'ultraman',
+  'Attack on Titan': 'titan scout eren',
+  'Nvidia vs China': 'jensen gpu',
+};
+const CAT_PREFIX = [['op_', 'One Piece'], ['mv_', 'Marvel'], ['od_', 'The Odyssey'], ['lr_', 'Lord of the Rings'], ['sw_', 'Star Wars'], ['dc_', 'DC'], ['opm_', 'One Punch Man'], ['ultra', 'Ultraman']];
+// Units added by the Attack on Titan, East India Company / Walmart and Nvidia / China files, in ORDER.
+const CAT_RANGES = [['garrison', 'pasttitan', 'Attack on Titan'], ['eicclerk', 'semitruck', 'EIC vs Walmart'], ['jensenceo', 'hwengineer', 'Nvidia vs China']];
+const CATEGORY_ORDER = ['Classic', 'Whimsical', 'Famous people', 'Anime & games', 'Attack on Titan', 'Ultraman', 'EIC vs Walmart', 'Nvidia vs China',
+  'One Piece', 'Marvel', 'The Odyssey', 'Lord of the Rings', 'Star Wars', 'DC', 'One Punch Man'];
+function categoriesOf(key) {
+  const out = new Set(), t = TYPES[key];
+  if (t && t.cat) out.add(t.cat);
+  for (const [cat, list] of Object.entries(CAT_LISTS)) if (list.split(' ').includes(key)) out.add(cat);
+  for (const [p, cat] of CAT_PREFIX) if (key.startsWith(p)) out.add(cat);
+  const i = ORDER.indexOf(key);
+  for (const [a, b, cat] of CAT_RANGES) { const ia = ORDER.indexOf(a), ib = ORDER.indexOf(b); if (ia >= 0 && i >= ia && i <= ib) out.add(cat); }
+  if (!out.size) out.add('Other');
+  return [...out];
+}
+
 function initTray() {
   const tray = $('tray');
-  ORDER.concat('erase').forEach((key, i) => {
+  ORDER.forEach(key => {
     const b = document.createElement('button');
     b.className = 'card'; b.dataset.key = key; b.type = 'button';
+    b.dataset.cats = categoriesOf(key).join('|');
     const t = TYPES[key];
     b.innerHTML = `<canvas class="portrait" aria-hidden="true"></canvas><span class="card-name"></span><span class="card-cost"></span>`;
-    b.querySelector('.card-name').textContent = t ? t.name : 'Eraser';
-    b.querySelector('.card-cost').textContent = t ? `${t.cost}` : 'free';
-    b.title = t ? `${t.name} (${i + 1}): ${t.blurb}` : 'Eraser (E)';
+    b.querySelector('.card-name').textContent = t.name;
+    b.querySelector('.card-cost').textContent = `${t.cost}`;
+    b.title = `${t.name}: ${t.blurb}`;
     b.addEventListener('click', () => { SFX.unlock(); selectTool(key); });
     tray.appendChild(b);
     const cv2 = b.querySelector('canvas');
-    if (t) requestAnimationFrame(() => View.portrait(cv2, key));
-    else drawEraser(cv2);
+    requestAnimationFrame(() => View.portrait(cv2, key));
   });
+  // The eraser is pinned at the start of the tray.
+  const er = $('eraserBtn');
+  er.addEventListener('click', () => { SFX.unlock(); selectTool('erase'); });
+  drawEraser(er.querySelector('canvas'));
+  // Category tabs, with how many units each holds.
+  const counts = {};
+  for (const key of ORDER) for (const c of categoriesOf(key)) counts[c] = (counts[c] || 0) + 1;
+  const cats = ['All', ...CATEGORY_ORDER.filter(c => counts[c]), ...Object.keys(counts).filter(c => !CATEGORY_ORDER.includes(c))];
+  const bar = $('cats');
+  for (const c of cats) {
+    const b = document.createElement('button');
+    b.className = 'cat'; b.type = 'button'; b.dataset.cat = c;
+    b.innerHTML = `<span></span><span class="cat-n"></span>`;
+    b.firstChild.textContent = c;
+    b.lastChild.textContent = c === 'All' ? ORDER.length : counts[c];
+    b.addEventListener('click', () => showCategory(c));
+    bar.appendChild(b);
+  }
+  let saved = 'All';
+  try { saved = localStorage.getItem('battle.cat') || 'All'; } catch (e) { /* storage blocked */ }
+  showCategory(cats.includes(saved) ? saved : 'All');
 }
+
+// Shows only the units in one category (and keeps the selection if it's still visible).
+function showCategory(cat) {
+  G.cat = cat;
+  for (const b of document.querySelectorAll('.cat')) b.setAttribute('aria-pressed', String(b.dataset.cat === cat));
+  for (const b of $('tray').querySelectorAll('.card')) b.hidden = cat !== 'All' && !b.dataset.cats.split('|').includes(cat);
+  $('tray').scrollLeft = 0;
+  try { localStorage.setItem('battle.cat', cat); } catch (e) { /* storage blocked */ }
+  const vis = visibleUnits();
+  if (G.tool !== 'erase' && vis.length && !vis.includes(G.tool)) selectTool(vis[0]);
+  else selectTool(G.tool);
+}
+const visibleUnits = () => [...$('tray').querySelectorAll('.card')].filter(b => !b.hidden).map(b => b.dataset.key);
 
 function drawEraser(c) {
   const dpr = window.devicePixelRatio || 1, w = c.clientWidth || 64, h = c.clientHeight || 56;
@@ -668,7 +729,7 @@ function wireControls() {
   window.addEventListener('keydown', e => {
     if (e.target.closest('input, select, textarea')) return;
     if (e.code === 'Space') { e.preventDefault(); if (!$('fightBtn').disabled) fightPressed(); }
-    else if (/^Digit[1-9]$/.test(e.code)) selectTool(ORDER[+e.code.slice(5) - 1]);
+    else if (/^Digit[1-9]$/.test(e.code)) { const k = visibleUnits()[+e.code.slice(5) - 1]; if (k) selectTool(k); }
     else if (e.key === 'e' || e.key === 'E') selectTool('erase');
     else if (e.key === 'r' || e.key === 'R') View.resetView(tallest());
     else if (e.key === 'c' || e.key === 'C') orbit(!View.isAuto());
@@ -689,7 +750,7 @@ function start(data) {
   data = data || {};
   if (!View.init(cv)) { $('noGl').hidden = false; return; }
   resize();
-  initTray(); selectTool('peasant'); fillPresetSelect(); wireControls();
+  selectTool('peasant'); initTray(); fillPresetSelect(); wireControls();
   for (const id of MAP_ORDER) { const o = document.createElement('option'); o.value = id; o.textContent = `Map: ${MAPS[id].name}`; $('mapSel').appendChild(o); }
   applyMap(MAPS[data.map] ? data.map : 'meadow');
   if (Number.isInteger(data.budgetIdx) && G.budgets[data.budgetIdx] !== undefined) G.budgetIdx = data.budgetIdx;
