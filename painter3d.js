@@ -151,6 +151,9 @@ function wordTexture(text, fill, size) {
     const x = c.getContext('2d');
     x.clearRect(0, 0, 512, 128);
     x.font = `${size}px "Lilita One", "Arial Rounded MT Bold", sans-serif`;
+    // Long lines shrink to fit the texture instead of running off its edges.
+    const wide = x.measureText(text).width;
+    if (wide > 480) x.font = `${Math.floor(size * 480 / wide)}px "Lilita One", "Arial Rounded MT Bold", sans-serif`;
     x.textAlign = 'center'; x.textBaseline = 'middle';
     x.lineWidth = 12; x.strokeStyle = PAL.ink; x.lineJoin = 'round';
     x.strokeText(text, 256, 68);
@@ -305,7 +308,7 @@ class Painter {
       : k === 'robe' ? PAL.robe : k === 'team' ? team.main : k === 'dark' ? team.dark : dflt);
     const shirt = col(pick(look.torso, team.main)), sleeve = col(pick(look.limbs, team.light));
     const thigh = col(pick(look.thigh || look.legs, PAL.pants)), shin = col(pick(look.shin || look.legs, PAL.pants));
-    const hand = col(pick(look.hands, skin)), headCol = col(pick(look.head, skin)), boot = col(look.all || look.boot || PAL.boot);
+    const hand = col(pick(look.hands, skin)), headCol = col(pick(look.head, skin)), boot = col(look.all || pick(look.boot, PAL.boot));
 
     // Torso as a capsule (or a box, for robots), plus belt.
     if (look.boxy) {

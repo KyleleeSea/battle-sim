@@ -322,6 +322,7 @@ function armyChanged(team) {
 function placeAt(team, key, x, z) {
   x = Math.round(x); z = Math.round(z);
   if (!inField(x, z) || teamAt(x) !== team) return false;
+  if (groundH(x, z) > 160) return false;   // not on top of a tree trunk or a tower
   if (spent(team) + TYPES[key].cost > budgetNow()) { toast(`${TEAM[team].name} is out of gold.`); return false; }
   G.armies[team].push({ key, x, z });
   W.units.push(new Unit(key, team, x, z));

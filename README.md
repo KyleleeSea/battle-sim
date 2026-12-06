@@ -6,7 +6,7 @@ A wobbly 3D ragdoll battle sandbox in the browser. Place two armies, press **Fig
 
 ## Units
 
-152 of them, many with several abilities each. The serious ones: Peasant, Squire, Hoplite, Berserker, Knight, Ninja, Archer, Musketeer, Stone Thrower, Bomber,
+323 of them, many with several abilities each. In the tray, tabs sort them by franchise or category (Classic, Whimsical, Famous people, Anime & games, Attack on Titan, Ultraman, One Piece, Marvel, Star Wars and more). The serious ones: Peasant, Squire, Hoplite, Berserker, Knight, Ninja, Archer, Musketeer, Stone Thrower, Bomber,
 Wizard, Storm Caller, Healer, Sumo and Giant. The less serious ones:
 
 | Unit | Trick |
@@ -105,6 +105,34 @@ Jensen Huang on stage (free GPUs, the leather jacket, an AI factory mid-battle),
 
 Ultraseven, Ultraman Jack, Ultraman Ace, Ultraman Taro and Ultraman Leo, smaller than the original, with five signature techniques each (Eye Slugger, Ultra Spark, Vertical Guillotine, Ultra Dynamite, Leo Kick and more). Every Ultra's Color Timer turns red and blinks when it's nearly out.
 
+### One Piece
+
+The Straw Hats (Luffy, Zoro, Sanji, Nami, Usopp, Chopper, Brook) and the deeper cuts: Buggy the Clown, Mr. 2 Bon Clay, Foxy the Silver Fox, Wapol, Enel, Gecko Moria, Absalom, Perona, Magellan, Admiral Kizaru, Emporio Ivankov and Sir Crocodile, plus Marines and Thriller Bark zombies. Three battles: **Straw Hats vs Warlords and gods** at Marineford, **Thriller Bark** and the **Impel Down breakout**.
+
+### Marvel
+
+Spider-Man, Thor, Hulk, Iron Man, Captain America and Doctor Strange beside Squirrel Girl, Howard the Duck, Jeff the Land Shark, Throg, Cosmo the Spacedog, Groot, Ghost Rider, Dazzler and Doop, against Thanos, Doctor Doom, M.O.D.O.K., Kingpin, Arnim Zola, Doombots and A.I.M. agents. Three battles: **Secret Wars** in Manhattan, **Squirrel Girl beats Thanos (again?)** in Wakanda, and **Infinity War on Titan**.
+
+### The Odyssey
+
+Odysseus and his companions (and poor Elpenor), Telemachus, Penelope at her loom, the swineherd Eumaeus, the old dog Argos, Lotus-Eaters, the suitors and Antinous, Athena, Calypso, Circe, Aeolus and his bag of winds, the Shade of Tiresias, Sirens, Laestrygonians, Polyphemus, Scylla, Charybdis and Poseidon. Three battles: **the Cave of the Cyclops**, **Between Scylla and Charybdis** and **the Slaughter of the Suitors** in the hall on Ithaca.
+
+### The Lord of the Rings
+
+Gandalf, Aragorn, Legolas, Gimli, Frodo, hobbits, Éowyn and the Riders of Rohan, and the ones the films skipped or barely showed: Tom Bombadil, Glorfindel, Beorn, Treebeard, Radagast, Bill the Pony and Gollum. Against them: Saruman, Uruk-hai, orcs, Gothmog, the Mouth of Sauron, Ringwraiths and the Witch-king, a Barrow-wight, Old Man Willow, Shelob, a mûmak and the Balrog. Four battles: **the Bridge of Khazad-dûm**, **the Pelennor Fields**, **Flight to the Ford** and **Helm's Deep**.
+
+### Star Wars
+
+Luke, Obi-Wan, Yoda, Mace Windu and Jedi Knights, Han and Chewbacca, Grogu, Admiral Ackbar, Wicket and the Ewoks, against Darth Vader, the Emperor, Darth Maul, Asajj Ventress, General Grievous, Boba Fett, Greedo, IG-88, Jawas, Tusken Raiders, a Gamorrean guard, Salacious Crumb, the Rancor, a wampa, battle droids, droidekas, stormtroopers, an AT-ST and a Gonk droid. Three battles: **the Battle of Endor**, **the Geonosis arena** and **rescue from Jabba's palace**.
+
+### DC
+
+Superman, Batman, Wonder Woman, the Flash and Green Lantern with Krypto, Detective Chimp, Plastic Man, Swamp Thing, Zatanna and Bat-Mite, against the Joker, Harley Quinn, Kite Man, Condiment King, Polka-Dot Man, Mr. Freeze, the Penguin, Solomon Grundy, King Shark, Lobo, Ratcatcher 2, Darkseid and his Parademons, and Starro the Conqueror with his thralls. Three battles: **Batman vs the Rogues' Gallery** in Gotham, **Justice League vs Apokolips** and **the Suicide Squad vs Starro**.
+
+### One Punch Man
+
+Saitama (one punch), Genos, Tatsumaki, Child Emperor, Atomic Samurai, Silver Fang, Metal Bat, Superalloy Darkshine, Puri-Puri Prisoner, Watchdog Man, Zombieman, King and Mumen Rider, against Speed-o'-Sound Sonic, Garou, Mosquito Girl, Vaccine Man, the Deep Sea King, Carnage Kabuto, Elder Centipede and Lord Boros. Three battles: **Heroes vs the Monster Association** in its lair, **Lord Boros invades A-City** in City Z, and **the Supermarket Sale**.
+
 ## Maps
 
 | Map | Twist |
@@ -123,6 +151,26 @@ Ultraseven, Ultraman Jack, Ultraman Ace, Ultraman Taro and Ultraman Leo, smaller
 | Shiganshina District | A ruined district inside Wall Maria and the open plain outside it. |
 | Liberio | Marley at night: tall brick blocks only ODM and Titans can climb, and the festival stage. |
 | Fort Salta | The Alliance's rocky plateau, and the Rumbling marching in from the horizon. |
+| Walmart Supercenter | Polished floors and long aisles: the shelves split the fight into lanes. |
+| Walmart Parking Lot | Parked cars to fight round and climb over, cart corrals, the store behind. |
+| Fort William, Calcutta | The Company's fort by the Hooghly: walls with one gate, warehouses inside. |
+| AI Data Center | Rows of server racks; only the biggest machines climb them. |
+| Shenzhen Electronics Market | Market stalls anyone can climb onto, under neon billboards. |
+| Keynote Hall | The stage and its giant screen at one end, rising rows of seats at the other. |
+| Marineford | The frozen bay of the Summit War: everyone skids, five breaches in the siege walls, the execution scaffold is the high ground, Akainu's magma burns. |
+| The Thousand Sunny | The Straw Hats' deck at sea: the lawn, raised decks at each end, bulwarks that keep everyone aboard. |
+| Manhattan | 42nd Street in the Battle of New York: stalled cabs and carts to climb, newsstands to go round, a crashed bus only giants climb. |
+| Wakanda | The plains outside the force field: earth ramparts, granite kopjes to climb, a crashed dropship splitting the charge. |
+| Island of the Cyclops | Polyphemus's yard: rock outcrops for high ground, sheep pens, cheese racks and olive trees for cover. |
+| Hall of Odysseus | The suitors' feast: tables to climb or hide behind, four columns, the twelve axe-heads in their row. |
+| Helm's Deep | The Hornburg in a storm: the Deeping Wall is a walkway, climbed by ladders and blown open at the culvert. Slick mud. |
+| The Pelennor Fields | Open farmland before Minas Tirith: dead mûmakil to climb, fire trenches, farm walls. |
+| Forest Moon of Endor | Giant redwoods split the fight into lanes and stop arrows; Ewok platforms and fallen logs are high ground. |
+| Echo Base, Hoth | Snow trenches with gun turrets; deep snow slows everyone a little. |
+| Gotham City | Rooftops and streets at night in the rain: brownstones anyone can scramble onto, tenements for high ground, wet streets. |
+| Metropolis | Centennial Park under the Daily Planet: a stepped forecourt, planters and Superman's fountain. |
+| City Z: Ghost Town | Craters, wrecked cars and ruined blocks that slump into climbable rubble; only Saitama's apartment is untouched. |
+| Monster Association Lair | A fungus-lit cavern: rock terraces to climb, stalagmites and sunken buildings to fight round. |
 
 Online, the host picks the map.
 
@@ -131,7 +179,8 @@ Online, the host picks the map.
 - Click your half of the field to place the selected unit; drag to paint a crowd; right-click to remove.
 - Right-drag turns the camera, scroll zooms, Shift-drag pans. During a battle, left-drag also turns the camera.
 - Game speed: 0.3×, 1×, 2×, 4× or 8× from the top bar, or step it with [ and ]. Speed is local, so online opponents can watch at different speeds.
-- Keys: Space to fight, 1–9 to pick units, E for the eraser, R to reset the view, C for the cinematic camera.
+- The tabs above the tray show one franchise or category at a time; the eraser is pinned at the left so it's always one click away.
+- Keys: Space to fight, 1–9 to pick units (from the tab you're on), E for the eraser, R to reset the view, C for the cinematic camera.
 
 ## Online duels
 
@@ -160,6 +209,8 @@ then open http://localhost:8000.
 - `physics.js`: Verlet ragdolls, seeded random numbers, deterministic trig
 - `units.js`: unit roster, AI, poses, melee and the ability system
 - `aot.js`, `ultras.js`: the Attack on Titan and Ultra units and their abilities; `paint_aot.js`, `paint_ultras.js` draw them
+- `eic.js`, `chips.js`, `onepiece.js`, `marvel.js`, `odyssey.js`, `lotr.js`, `starwars.js`, `dc.js`, `opm.js`: each faction's units, abilities and battles; the matching `paint_*.js` draws them
+- `map_*.js`: each franchise's battlefields; the matching `paint_map_*.js` draws their scenery
 - `maps.js`, `world3d.js`: battlefields, their terrain and scenery
 - `projectiles.js`: arrows, bullets, boulders, fireballs, explosions, particles
 - `painter3d.js`, `scene3d.js`: three.js rendering, camera and scenery

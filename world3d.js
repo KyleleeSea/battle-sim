@@ -669,6 +669,7 @@ const World = (() => {
             m.setColorAt(i, new THREE.Color(col));
           });
           if (!glow) { m.castShadow = true; m.receiveShadow = true; }
+          m.frustumCulled = false;   // three culls instanced meshes by the base shape at the origin, not by the instances
           g.add(m);
         }
       },
