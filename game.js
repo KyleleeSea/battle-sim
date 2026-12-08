@@ -483,7 +483,7 @@ const CAT_LISTS = {
   'Attack on Titan': 'titan scout eren',
   'Nvidia vs China': 'jensen gpu',
 };
-const CAT_PREFIX = [['op_', 'One Piece'], ['mv_', 'Marvel'], ['od_', 'The Odyssey'], ['lr_', 'Lord of the Rings'], ['sw_', 'Star Wars'], ['dc_', 'DC'], ['opm_', 'One Punch Man'], ['ultra', 'Ultraman']];
+const CAT_PREFIX = [['op_', 'One Piece'], ['mv_', 'Marvel'], ['od_', 'The Odyssey'], ['lr_', 'Lord of the Rings'], ['sw_', 'Star Wars'], ['dc_', 'DC'], ['opm_', 'One Punch Man'], ['db_', 'Dragon Ball'], ['pk_', 'Pokémon'], ['mc_', 'Minecraft'], ['ultra', 'Ultraman']];
 // Units added by the Attack on Titan, East India Company / Walmart and Nvidia / China files, in ORDER.
 const CAT_RANGES = [['garrison', 'pasttitan', 'Attack on Titan'], ['eicclerk', 'semitruck', 'EIC vs Walmart'], ['jensenceo', 'hwengineer', 'Nvidia vs China']];
 const CATEGORY_ORDER = ['Classic', 'Whimsical', 'Famous people', 'Anime & games', 'Attack on Titan', 'Ultraman', 'EIC vs Walmart', 'Nvidia vs China',

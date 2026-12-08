@@ -6,7 +6,7 @@ A wobbly 3D ragdoll battle sandbox in the browser. Place two armies, press **Fig
 
 ## Units
 
-323 of them, many with several abilities each. In the tray, tabs sort them by franchise or category (Classic, Whimsical, Famous people, Anime & games, Attack on Titan, Ultraman, One Piece, Marvel, Star Wars and more). The serious ones: Peasant, Squire, Hoplite, Berserker, Knight, Ninja, Archer, Musketeer, Stone Thrower, Bomber,
+394 of them, many with several abilities each. In the tray, tabs sort them by franchise or category (Classic, Whimsical, Famous people, Anime & games, Attack on Titan, Ultraman, One Piece, Marvel, Star Wars, Dragon Ball, Pokémon, Minecraft and more). The serious ones: Peasant, Squire, Hoplite, Berserker, Knight, Ninja, Archer, Musketeer, Stone Thrower, Bomber,
 Wizard, Storm Caller, Healer, Sumo and Giant. The less serious ones:
 
 | Unit | Trick |
@@ -133,6 +133,18 @@ Superman, Batman, Wonder Woman, the Flash and Green Lantern with Krypto, Detecti
 
 Saitama (one punch), Genos, Tatsumaki, Child Emperor, Atomic Samurai, Silver Fang, Metal Bat, Superalloy Darkshine, Puri-Puri Prisoner, Watchdog Man, Zombieman, King and Mumen Rider, against Speed-o'-Sound Sonic, Garou, Mosquito Girl, Vaccine Man, the Deep Sea King, Carnage Kabuto, Elder Centipede and Lord Boros. Three battles: **Heroes vs the Monster Association** in its lair, **Lord Boros invades A-City** in City Z, and **the Supermarket Sale**.
 
+### Dragon Ball
+
+Goku (Kamehameha, Instant Transmission, a Spirit Bomb built from his friends' energy, Super Saiyan when hurt), Vegeta (and his Great Ape), Gohan, Piccolo, Krillin, Yamcha, Tien, Chiaotzu, Master Roshi, Yajirobe and his senzu beans, Mr. Satan (who takes credit for everyone's kills), Android 16 and Bulma (collect all seven Dragon Balls and Shenron brings back the fallen), against Raditz, Nappa and his Saibamen, the Ginyu Force (Captain Ginyu and his Body Change, Recoome, Burter, Jeice and Guldo), Frieza, Perfect Cell and Majin Buu. Three battles: **the Saiyans Arrive** in the desert, **the Ginyu Force on Namek** and **the Cell Games** on the tournament ring.
+
+### Pokémon
+
+Pikachu, Charizard, Snorlax, Gengar, Gyarados, Onix, Mewtwo and Team Rocket in the Meowth balloon, alongside Magikarp (it evolves if it survives long enough), Voltorb, Cubone, Togepi (Metronome), Psyduck (that headache), Farfetch'd, Ditto, Slowpoke, Sudowoodo (pretending to be a tree), Smeargle, Mimikyu, Jigglypuff (who sings everyone to sleep, then scribbles on their faces), Wobbuffet and Mr. Mime. Three battles: **Gym battle at Pewter City** and **Mewtwo strikes back** in the stadium, and **Team Rocket's ambush** on the forest route.
+
+### Minecraft
+
+Steve, Alex, the villagers and their Iron and Snow Golems against what comes out of the dark: zombies, chicken jockeys, spiders, skeletons, creepers (charged by lightning), witches and slimes. Also the Pillagers, Vindicators, Evokers with their Vexes, and Ravagers of a raid; the Enderman, Ghasts, Blazes, Piglin Brutes and Wither Skeletons of the Nether; and the Warden, the Wither and the Ender Dragon with her End crystals. Three battles: **The First Night** and **The Pillager Raid** in the Overworld, and **Free the End** on the End's island.
+
 ## Maps
 
 | Map | Twist |
@@ -171,6 +183,13 @@ Saitama (one punch), Genos, Tatsumaki, Child Emperor, Atomic Samurai, Silver Fan
 | Metropolis | Centennial Park under the Daily Planet: a stepped forecourt, planters and Superman's fountain. |
 | City Z: Ghost Town | Craters, wrecked cars and ruined blocks that slump into climbable rubble; only Saitama's apartment is untouched. |
 | Monster Association Lair | A fungus-lit cavern: rock terraces to climb, stalagmites and sunken buildings to fight round. |
+| Planet Namek | A grassy island under three suns, Frieza's ship landed nearby: a shallow stream, a rock spire only giants climb, mesas with ledges, trees that stop arrows. |
+| World Martial Arts Tournament | The stone ring, smashed by big fights: drop into the craters and climb out, hide behind the heaved slabs. |
+| Pokémon League Stadium | A floodlit field before a roaring crowd: a climbable rock garden at the back, a wading pool at the front. |
+| Forest Route | Tall grass, hop-down ledges in opposite corners, a pond crossed by a footbridge, berry trees for cover. |
+| The Overworld | A plains village at dusk in one-block terraces: climb the steps and hills, fight round the houses and the well, wade the pond. |
+| The Nether | A fortress bridge over a lava river that burns; soul sand slows; crimson against warped. |
+| The End | A floating island with obsidian pillars and the exit portal: knock enemies off the front or the ends into the void. |
 
 Online, the host picks the map.
 
@@ -209,7 +228,7 @@ then open http://localhost:8000.
 - `physics.js`: Verlet ragdolls, seeded random numbers, deterministic trig
 - `units.js`: unit roster, AI, poses, melee and the ability system
 - `aot.js`, `ultras.js`: the Attack on Titan and Ultra units and their abilities; `paint_aot.js`, `paint_ultras.js` draw them
-- `eic.js`, `chips.js`, `onepiece.js`, `marvel.js`, `odyssey.js`, `lotr.js`, `starwars.js`, `dc.js`, `opm.js`: each faction's units, abilities and battles; the matching `paint_*.js` draws them
+- `eic.js`, `chips.js`, `onepiece.js`, `marvel.js`, `odyssey.js`, `lotr.js`, `starwars.js`, `dc.js`, `opm.js`, `dragonball.js`, `pokemon.js`, `minecraft.js`: each faction's units, abilities and battles; the matching `paint_*.js` draws them
 - `map_*.js`: each franchise's battlefields; the matching `paint_map_*.js` draws their scenery
 - `maps.js`, `world3d.js`: battlefields, their terrain and scenery
 - `projectiles.js`: arrows, bullets, boulders, fireballs, explosions, particles

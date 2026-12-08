@@ -193,7 +193,7 @@ function stepBody(b) {
     }
     for (const p of pts) {
       if (p.y < 0 && onGround(p)) p.y = 0;
-      else if (terrain && p.y < 400) { const g = groundH(p.x, p.z); if (p.y < g && g - p.y < 6) p.y = g; }
+      else if (terrain && p.y < 400) { const g = groundH(p.x, p.z); if (p.y < g && g - p.y < 6 && (g > 0 || onGround(p))) p.y = g; }   // never onto thin air off a platform's edge
     }
   }
 }
